@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>F1 World - Speed, Thrill & History</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,300;0,400;0,600;0,700;0,900;1,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        f1red: '#e10600',
+                        f1dark: '#15151e',
+                        f1gray: '#38383f',
+                        f1light: '#f3f3f3'
+                    },
+                    fontFamily: {
+                        sans: ['"Titillium Web"', 'sans-serif']
+                    },
+                    backgroundImage: {
+                        carbon: "url('https://www.transparenttextures.com/patterns/carbon-fibre.png')"
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        .skew-box {
+            transform: skew(-15px);
+        }
+
+        .unskew-text {
+            transform: skew(15px);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(225, 6, 0, 0.3);
+        }
+
+        .bg-pattern {
+            background-image: repeating-linear-gradient(45px, #2a2a2a 0, #2a2a2a 1px, transparent 0, transparent 50%);
+            background-size: 10px 10px;
+            opacity: 0.1;
+        }
+
+        .mini-hover {
+            transition: color 300ms ease;
+        }
+
+        .mini-hover:hover {
+            color: #e10600;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #15151e;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #e10600;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f82626;
+        }
+    </style>
+</head>
+
+<body class="bg-f1dark text-white font-sans selection:bg-f1red selection:text-white">
+
+    <nav class="bg-black border-b-4 border-f1red fixed w-full z-50 top-0 shadow-lg">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-flag-checkered text-f1red text-3xl"></i>
+                <span class="text-2xl font-black tracking-tighter">F1 <span class="text-f1red">WORLD</span></span>
+            </div>
+
+            <div class="hidden lg:flex gap-6 font-bold text-gray-300 uppercase tracking-wider text-sm">
+                <a href="#home" class="mini-hover">Home</a>
+                <a href="#news" class="mini-hover">News</a>
+                <a href="#drivers" class="mini-hover">Drivers</a>
+                <a href="#standings" class="mini-hover">Standings</a>
+                <a href="#teams" class="mini-hover">Teams</a>
+                <a href="#tech" class="mini-hover">Tech</a>
+                <a href="#legends" class="mini-hover">Legends</a>
+                <a href="#circuits" class="mini-hover">Circuits</a>
+                <a href="#schedule" class="mini-hover">Schedule</a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="relative h-screen flex items-center justify-center pt-16 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img
+                src="https://images.unsplash.com/photo-1504283338302-3c48f2206716?q=80&w=1920&auto=format&fit=crop"
+                alt="F1 Car Racing" class="w-full h-full object-cover opacity-60" />
+            <div class="absolute inset-0 bg-gradient-to-t from-f1dark via-transparent to-black opacity-90"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto animate-fade-in-up">
+            <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight uppercase drop-shadow-lg">
+                Experience the Peak of <span class="text-f1red italic">Thrill</span> &amp; Speed
+            </h1>
+
+            <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-2xl mx-auto shadow-black drop-shadow-md">
+                The premier destination for Formula 1 news, driver standings, and race schedules worldwide.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#schedule"
+                    class="bg-f1red text-white px-8 py-4 rounded font-bold text-lg hover:bg-red-700 transition transform hover:scale-105 flex items-center justify-center gap-2 uppercase shadow-lg shadow-red-900/50">
+                    <i class="fa-regular fa-calendar-days"></i>
+                    Race Schedule
+                </a>
+
+                <a href="#drivers"
+                    class="bg-transparent border-2 border-white text-white px-8 py-4 rounded font-bold text-lg hover:bg-white hover:text-f1dark transition transform hover:scale-105 flex items-center justify-center gap-2 uppercase">
+                    <i class="fa-solid fa-helmet-safety"></i>
+                    Drivers
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="bg-black py-12 border-y border-zinc-800">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-zinc-800/50">
+                <div class="mini-hover cursor-default">
+                    <i class="fa-solid fa-gauge-high text-f1red text-4xl mb-3"></i>
+                    <h3 class="text-3xl font-black">350+</h3>
+                    <p class="text-gray-400 uppercase text-xs tracking-widest font-bold">km/h Top Speed</p>
+                </div>
+
+                <div class="mini-hover cursor-default">
+                    <i class="fa-solid fa-users text-f1red text-4xl mb-3"></i>
+                    <h3 class="text-3xl font-black">10</h3>
+                    <p class="text-gray-400 uppercase text-xs tracking-widest font-bold">Competing Teams</p>
+                </div>
+
+                <div class="mini-hover cursor-default">
+                    <i class="fa-solid fa-flag-checkered text-f1red text-4xl mb-3"></i>
+                    <h3 class="text-3xl font-black">24</h3>
+                    <p class="text-gray-400 uppercase text-xs tracking-widest font-bold">Races this Season</p>
+                </div>
+
+                <div class="mini-hover cursor-default">
+                    <i class="fa-solid fa-trophy text-f1red text-4xl mb-3"></i>
+                    <h3 class="text-3xl font-black">1</h3>
+                    <p class="text-gray-400 uppercase text-xs tracking-widest font-bold">World Champion</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="news" class="py-20 bg-zinc-900">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between mb-12">
+                <div class="flex items-center gap-4">
+                    <div class="w-2 h-10 bg-f1red skew-box"></div>
+                    <h2 class="text-4xl font-black uppercase italic">Latest News</h2>
+                </div>
+                <a href="#" class="text-f1red font-bold hover:text-white transition uppercase text-sm">View All News <i
+                        class="fa-solid fa-arrow-right ml-1"></i></a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <div
+                    class="bg-f1dark rounded-lg overflow-hidden shadow-lg group cursor-pointer hover:shadow-red-900/20 transition-all duration-300">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="2.webp"
+                            alt="News 1"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div
+                            class="absolute top-0 right-0 bg-f1red text-white text-xs font-bold px-3 py-1 m-2 rounded uppercase">
+                            Technical</div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-gray-500 text-xs font-bold mb-2 block">2 Hours Ago</span>
+                        <h3 class="text-xl font-bold mb-3 group-hover:text-f1red transition">New Aerodynamic Regulations
+                            for 2026 Revealed</h3>
+                        <p class="text-gray-400 text-sm line-clamp-2">The FIA has officially announced the new set of
+                            aerodynamic rules aimed at improving overtaking and reducing dirty air.</p>
+                    </div>
+                </div>
+
+                
+                <div
+                    class="bg-f1dark rounded-lg overflow-hidden shadow-lg group cursor-pointer hover:shadow-red-900/20 transition-all duration-300">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="Silly Season.jpg"
+                            alt="News 2"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div
+                            class="absolute top-0 right-0 bg-blue-600 text-white text-xs font-bold px-3 py-1 m-2 rounded uppercase">
+                            Driver Market</div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-gray-500 text-xs font-bold mb-2 block">5 Hours Ago</span>
+                        <h3 class="text-xl font-bold mb-3 group-hover:text-f1red transition">Silly Season: Who Goes
+                            Where in 2025?</h3>
+                        <p class="text-gray-400 text-sm line-clamp-2">Rumors swirl around the paddock as contracts for
+                            several top drivers are set to expire at the end of the season.</p>
+                    </div>
+                </div>
+
+                
+                <div
+                    class="bg-f1dark rounded-lg overflow-hidden shadow-lg group cursor-pointer hover:shadow-red-900/20 transition-all duration-300">
+                    <div class="relative overflow-hidden h-48">
+                        <img src="1920_08-mc24-strategies-1024x576.webp"
+                            alt="News 3"
+                            class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div
+                            class="absolute top-0 right-0 bg-green-600 text-white text-xs font-bold px-3 py-1 m-2 rounded uppercase">
+                            Race Report</div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-gray-500 text-xs font-bold mb-2 block">1 Day Ago</span>
+                        <h3 class="text-xl font-bold mb-3 group-hover:text-f1red transition">Analysis: How Strategy Won
+                            the GP</h3>
+                        <p class="text-gray-400 text-sm line-clamp-2">A deep dive into the tire strategies used by the
+                            top three teams and how a late pit stop changed the outcome.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="drivers" class="py-20 bg-f1dark relative">
+        <div class="absolute inset-0 bg-pattern"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex items-center gap-4 mb-12">
+                <div class="w-2 h-10 bg-f1red skew-box"></div>
+                <h2 class="text-4xl font-black uppercase italic">Top Drivers</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                
+                <div
+                    class="bg-zinc-900 rounded-xl overflow-hidden shadow-xl card-hover transition duration-300 group border border-zinc-800">
+                    <div class="relative h-72 overflow-hidden bg-gradient-to-b from-blue-900 to-black">
+                        
+                        <img src="Max Verstappen.jpg" alt="Max Verstappen"
+                            class="w-full h-full object-cover object-top group-hover:scale-110 transition duration-500 mix-blend-overlay opacity-80 group-hover:opacity-100 group-hover:mix-blend-normal">
+                        <div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-black to-transparent">
+                        </div>
+                        <div class="absolute bottom-4 left-4">
+                            <div class="text-6xl font-black text-white/10 absolute -top-10 -left-2 italic">1</div>
+                            <h3 class="text-2xl font-bold relative z-10">Max Verstappen</h3>
+                            <p class="text-blue-400 font-bold uppercase text-sm">Red Bull Racing</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-2 gap-4 text-center">
+                            <div class="bg-f1dark p-2 rounded">
+                                <span class="block text-2xl font-bold text-white">450</span>
+                                <span class="text-xs text-gray-500 uppercase">Points</span>
+                            </div>
+                            <div class="bg-f1dark p-2 rounded">
+                                <span class="block text-2xl font-bold text-f1red">1st</span>
+                                <span class="text-xs text-gray-500 uppercase">Rank</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div
+                    class="bg-zinc-900 rounded-xl overflow-hidden shadow-xl card-hover transition duration-300 group border border-zinc-800">
+                    <div class="relative h-72 overflow-hidden bg-gradient-to-b from-teal-900 to-black">
+                        
+                        <img src="Lewis Hamilton.jpg" alt="Lewis Hamilton"
+                            class="w-full h-full object-cover object-top group-hover:scale-110 transition duration-500 mix-blend-overlay opacity-80 group-hover:opacity-100 group-hover:mix-blend-normal">
+                        <div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-black to-transparent">
+                        </div>
+                        <div class="absolute bottom-4 left-4">
+                            <div class="text-6xl font-black text-white/10 absolute -top-10 -left-2 italic">44</div>
+                            <h3 class="text-2xl font-bold relative z-10">Lewis Hamilton</h3>
+                            <p class="text-teal-400 font-bold uppercase text-sm">Mercedes</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-2 gap-4 text-center">
+                            <div class="bg-f1dark p-2 rounded">
+                                <span class="block text-2xl font-bold text-white">234</span>
+                                <span class="text-xs text-gray-500 uppercase">Points</span>
+                            </div>
+                            <div class="bg-f1dark p-2 rounded">
+                                <span class="block text-2xl font-bold text-white">3rd</span>
+                                <span class="text-xs text-gray-500 uppercase">Rank</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div
+                    class="bg-zinc-900 rounded-xl overflow-hidden shadow-xl card-hover transition duration-300 group border border-zinc-800">
+                    <div class="relative h-72 overflow-hidden bg-gradient-to-b from-red-900 to-black">
+                        
+                        <img src="Charles Leclerc.webp" alt="Charles Leclerc"
+                            class="w-full h-full object-cover object-top group-hover:scale-110 transition duration-500 mix-blend-overlay opacity-80 group-hover:opacity-100 group-hover:mix-blend-normal">
+                        <div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-black to-transparent">
+                        </div>
+                        <div class="absolute bottom-4 left-4">
+                            <div class="text-6xl font-black text-white/10 absolute -top-10 -left-2 italic">16</div>
+                            <h3 class="text-2xl font-bold relative z-10">Charles Leclerc</h3>
+                            <p class="text-red-500 font-bold uppercase text-sm">Ferrari</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-2 gap-4 text-center">
+                            <div class="bg-f1dark p-2 rounded">
+                                <span class="block text-2xl font-bold text-white">206</span>
+                                <span class="text-xs text-gray-500 uppercase">Points</span>
+                            </div>
+                            <div class="bg-f1dark p-2 rounded">
+                                <span class="block text-2xl font-bold text-white">5th</span>
+                                <span class="text-xs text-gray-500 uppercase">Rank</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-12 text-center">
+                <a href="#"
+                    class="inline-block border border-gray-600 text-gray-300 px-8 py-3 rounded hover:bg-white hover:text-black transition uppercase font-bold tracking-widest text-sm">View
+                    Full Grid</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="standings" class="py-20 bg-zinc-950">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center gap-4 mb-12">
+                <div class="w-2 h-10 bg-white skew-box"></div>
+                <h2 class="text-4xl font-black uppercase italic">Constructors' Championship</h2>
+            </div>
+
+            <div class="overflow-x-auto bg-f1dark rounded-lg shadow-2xl border border-zinc-800">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="bg-black text-gray-400 uppercase text-xs tracking-wider border-b border-zinc-700">
+                            <th class="p-5">Pos</th>
+                            <th class="p-5">Team</th>
+                            <th class="p-5 hidden md:table-cell">Drivers</th>
+                            <th class="p-5 text-right">Points</th>
+                            <th class="p-5 hidden sm:table-cell text-right">Wins</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm font-semibold">
+                        
+                        <tr class="border-b border-zinc-800 hover:bg-zinc-800/50 transition">
+                            <td class="p-5 text-f1red font-black text-lg">1</td>
+                            <td class="p-5 flex items-center gap-3">
+                                <div class="w-1 h-8 bg-blue-800"></div>
+                                <span class="uppercase">Red Bull Racing</span>
+                            </td>
+                            <td class="p-5 hidden md:table-cell text-gray-400">Verstappen / Perez</td>
+                            <td class="p-5 text-right font-bold text-white text-lg">750</td>
+                            <td class="p-5 hidden sm:table-cell text-right text-gray-400">19</td>
+                        </tr>
+                        
+                        <tr class="border-b border-zinc-800 hover:bg-zinc-800/50 transition">
+                            <td class="p-5 text-white font-black text-lg">2</td>
+                            <td class="p-5 flex items-center gap-3">
+                                <div class="w-1 h-8 bg-teal-500"></div>
+                                <span class="uppercase">Mercedes</span>
+                            </td>
+                            <td class="p-5 hidden md:table-cell text-gray-400">Hamilton / Russell</td>
+                            <td class="p-5 text-right font-bold text-white text-lg">380</td>
+                            <td class="p-5 hidden sm:table-cell text-right text-gray-400">0</td>
+                        </tr>
+                        
+                        <tr class="border-b border-zinc-800 hover:bg-zinc-800/50 transition">
+                            <td class="p-5 text-white font-black text-lg">3</td>
+                            <td class="p-5 flex items-center gap-3">
+                                <div class="w-1 h-8 bg-red-600"></div>
+                                <span class="uppercase">Ferrari</span>
+                            </td>
+                            <td class="p-5 hidden md:table-cell text-gray-400">Leclerc / Sainz</td>
+                            <td class="p-5 text-right font-bold text-white text-lg">365</td>
+                            <td class="p-5 hidden sm:table-cell text-right text-gray-400">1</td>
+                        </tr>
+                        
+                        <tr class="border-b border-zinc-800 hover:bg-zinc-800/50 transition">
+                            <td class="p-5 text-white font-black text-lg">4</td>
+                            <td class="p-5 flex items-center gap-3">
+                                <div class="w-1 h-8 bg-orange-500"></div>
+                                <span class="uppercase">McLaren</span>
+                            </td>
+                            <td class="p-5 hidden md:table-cell text-gray-400">Norris / Piastri</td>
+                            <td class="p-5 text-right font-bold text-white text-lg">280</td>
+                            <td class="p-5 hidden sm:table-cell text-right text-gray-400">0</td>
+                        </tr>
+                        
+                        <tr class="hover:bg-zinc-800/50 transition">
+                            <td class="p-5 text-white font-black text-lg">5</td>
+                            <td class="p-5 flex items-center gap-3">
+                                <div class="w-1 h-8 bg-green-700"></div>
+                                <span class="uppercase">Aston Martin</span>
+                            </td>
+                            <td class="p-5 hidden md:table-cell text-gray-400">Alonso / Stroll</td>
+                            <td class="p-5 text-right font-bold text-white text-lg">250</td>
+                            <td class="p-5 hidden sm:table-cell text-right text-gray-400">0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="teams" class="py-20 bg-zinc-900">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center gap-4 mb-12">
+                <div class="w-2 h-10 bg-f1red skew-box"></div>
+                <h2 class="text-4xl font-black uppercase italic">2025 Teams</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <div class="bg-f1dark p-6 rounded-lg border-t-4 border-blue-900 hover:bg-black transition group">
+                    <div class="flex justify-between items-start mb-4">
+                        <i class="fa-solid fa-bullseye text-3xl text-blue-900 group-hover:scale-110 transition"></i>
+                        <span class="text-xs font-bold bg-zinc-800 px-2 py-1 rounded">AUT</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white uppercase mb-1">Red Bull Racing</h3>
+                    <p class="text-gray-500 text-xs mb-4">Honda RBPT</p>
+                    <div class="text-sm text-gray-400">
+                        <p class="flex justify-between"><span>Chief:</span> <span class="text-white">C. Horner</span>
+                        </p>
+                        <p class="flex justify-between"><span>Base:</span> <span class="text-white">Milton Keynes</span>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="bg-f1dark p-6 rounded-lg border-t-4 border-red-600 hover:bg-black transition group">
+                    <div class="flex justify-between items-start mb-4">
+                        <i class="fa-solid fa-horse-head text-3xl text-red-600 group-hover:scale-110 transition"></i>
+                        <span class="text-xs font-bold bg-zinc-800 px-2 py-1 rounded">ITA</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white uppercase mb-1">Ferrari</h3>
+                    <p class="text-gray-500 text-xs mb-4">Ferrari</p>
+                    <div class="text-sm text-gray-400">
+                        <p class="flex justify-between"><span>Chief:</span> <span class="text-white">F. Vasseur</span>
+                        </p>
+                        <p class="flex justify-between"><span>Base:</span> <span class="text-white">Maranello</span></p>
+                    </div>
+                </div>
+                
+                <div class="bg-f1dark p-6 rounded-lg border-t-4 border-teal-500 hover:bg-black transition group">
+                    <div class="flex justify-between items-start mb-4">
+                        <i class="fa-solid fa-star text-3xl text-teal-500 group-hover:scale-110 transition"></i>
+                        <span class="text-xs font-bold bg-zinc-800 px-2 py-1 rounded">GER</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white uppercase mb-1">Mercedes</h3>
+                    <p class="text-gray-500 text-xs mb-4">Mercedes</p>
+                    <div class="text-sm text-gray-400">
+                        <p class="flex justify-between"><span>Chief:</span> <span class="text-white">T. Wolff</span></p>
+                        <p class="flex justify-between"><span>Base:</span> <span class="text-white">Brackley</span></p>
+                    </div>
+                </div>
+                
+                <div class="bg-f1dark p-6 rounded-lg border-t-4 border-orange-500 hover:bg-black transition group">
+                    <div class="flex justify-between items-start mb-4">
+                        <i class="fa-solid fa-rocket text-3xl text-orange-500 group-hover:scale-110 transition"></i>
+                        <span class="text-xs font-bold bg-zinc-800 px-2 py-1 rounded">GBR</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white uppercase mb-1">McLaren</h3>
+                    <p class="text-gray-500 text-xs mb-4">Mercedes</p>
+                    <div class="text-sm text-gray-400">
+                        <p class="flex justify-between"><span>Chief:</span> <span class="text-white">A. Stella</span>
+                        </p>
+                        <p class="flex justify-between"><span>Base:</span> <span class="text-white">Woking</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tech" class="py-20 bg-gradient-to-r from-black to-f1dark text-white overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center gap-4 mb-12">
+                <div class="w-2 h-10 bg-f1red skew-box"></div>
+                <h2 class="text-4xl font-black uppercase italic">Car Technology</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16">
+                <div class="order-2 md:order-1 space-y-6">
+                    <div>
+                        <h3 class="text-3xl font-bold mb-2 text-f1red flex items-center gap-2">
+                            <i class="fa-solid fa-wind"></i> Aerodynamics
+                        </h3>
+                        <p class="text-gray-300 leading-relaxed text-lg">
+                            F1 cars are designed to cut through air while generating massive downforce. The
+                            <strong>Front Wing</strong> directs airflow around the wheels, while the
+                            <strong>Floor</strong> utilizes "Ground Effect" to suck the car to the tarmac.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="text-3xl font-bold mb-2 text-f1red flex items-center gap-2">
+                            <i class="fa-solid fa-microchip"></i> Telemetry
+                        </h3>
+                        <p class="text-gray-300 leading-relaxed text-lg">
+                            Hundreds of sensors transmit data in real-time, allowing engineers to monitor tire
+                            temperature, fuel load, and engine health, making split-second strategy decisions.
+                        </p>
+                    </div>
+                </div>
+                <div
+                    class="order-1 md:order-2 rounded-xl overflow-hidden shadow-2xl border-2 border-zinc-800 relative group">
+                    <div class="absolute inset-0 bg-f1red/10 group-hover:bg-transparent transition duration-500 z-10">
+                    </div>
+                    <img src="aero_fluid_flow_f1_car_big.jpg" alt="F1 Aerodynamics"
+                        class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700">
+                    <div
+                        class="absolute bottom-4 right-4 z-20 bg-black/80 px-4 py-2 rounded text-xs border border-zinc-700">
+                        CFD Simulation View
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-10">
+                <div class="bg-zinc-900 p-6 rounded text-center border border-zinc-800 hover:border-f1red transition">
+                    <i class="fa-solid fa-weight-hanging text-3xl text-gray-500 mb-2"></i>
+                    <h4 class="font-bold">798 kg</h4>
+                    <span class="text-xs text-gray-400">Min Weight</span>
+                </div>
+                <div class="bg-zinc-900 p-6 rounded text-center border border-zinc-800 hover:border-f1red transition">
+                    <i class="fa-solid fa-gas-pump text-3xl text-gray-500 mb-2"></i>
+                    <h4 class="font-bold">110 kg</h4>
+                    <span class="text-xs text-gray-400">Max Fuel</span>
+                </div>
+                <div class="bg-zinc-900 p-6 rounded text-center border border-zinc-800 hover:border-f1red transition">
+                    <i class="fa-brands fa-searchengin text-3xl text-gray-500 mb-2"></i>
+                    <h4 class="font-bold">1.6L V6</h4>
+                    <span class="text-xs text-gray-400">Engine</span>
+                </div>
+                <div class="bg-zinc-900 p-6 rounded text-center border border-zinc-800 hover:border-f1red transition">
+                    <i class="fa-solid fa-stopwatch text-3xl text-gray-500 mb-2"></i>
+                    <h4 class="font-bold">1.7s</h4>
+                    <span class="text-xs text-gray-400">Pit Stop</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="legends" class="py-20 bg-f1dark relative">
+        <div
+            class="absolute inset-0 opacity-5 bg-[url('https://www.transparenttextures.com/patterns/black-scales.png')]">
+        </div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black uppercase italic mb-4">The Immortals</h2>
+                <div class="w-24 h-1 bg-f1red mx-auto"></div>
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto">Paying tribute to the legends who defined the sport
+                    through courage, skill, and determination.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <div class="bg-zinc-900 group overflow-hidden rounded-lg shadow-xl relative">
+                    <div class="h-80 relative overflow-hidden">
+                        <img src="GettyImages-659224375.webp" alt="Senna"
+                            class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent">
+                        </div>
+                    </div>
+                    <div class="p-8 absolute bottom-0 w-full">
+                        <h3 class="text-3xl font-black text-yellow-400 italic mb-1">Ayrton Senna</h3>
+                        <p class="text-white text-sm mb-2">3x World Champion</p>
+                        <p
+                            class="text-gray-400 text-xs opacity-0 group-hover:opacity-100 transition duration-300 transform translate-y-4 group-hover:translate-y-0">
+                            "I have no idols. I admire work, dedication and competence."
+                        </p>
+                    </div>
+                </div>
+
+                
+                <div class="bg-zinc-900 group overflow-hidden rounded-lg shadow-xl relative">
+                    <div class="h-80 relative overflow-hidden">
+                        <img src="GettyImages-72220757.webp" alt="Schumacher"
+                            class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent">
+                        </div>
+                    </div>
+                    <div class="p-8 absolute bottom-0 w-full">
+                        <h3 class="text-3xl font-black text-red-600 italic mb-1">M. Schumacher</h3>
+                        <p class="text-white text-sm mb-2">7x World Champion</p>
+                        <p
+                            class="text-gray-400 text-xs opacity-0 group-hover:opacity-100 transition duration-300 transform translate-y-4 group-hover:translate-y-0">
+                            Redefined fitness and technical feedback in Formula 1.
+                        </p>
+                    </div>
+                </div>
+
+                
+                <div class="bg-zinc-900 group overflow-hidden rounded-lg shadow-xl relative">
+                    <div class="h-80 relative overflow-hidden">
+                        <img src="تنزيل.jpg"
+                            alt="Lauda"
+                            class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent">
+                        </div>
+                    </div>
+                    <div class="p-8 absolute bottom-0 w-full">
+                        <h3 class="text-3xl font-black text-white italic mb-1">Niki Lauda</h3>
+                        <p class="text-white text-sm mb-2">3x World Champion</p>
+                        <p
+                            class="text-gray-400 text-xs opacity-0 group-hover:opacity-100 transition duration-300 transform translate-y-4 group-hover:translate-y-0">
+                            The man who came back from the dead to win again.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="circuits" class="py-20 bg-black">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-2 h-10 bg-f1red skew-box"></div>
+                    <h2 class="text-4xl font-black uppercase italic">Iconic Circuits</h2>
+                </div>
+                <div class="flex gap-2">
+                    <button
+                        class="w-10 h-10 border border-zinc-700 rounded-full flex items-center justify-center hover:bg-f1red hover:border-f1red transition"><i
+                            class="fa-solid fa-chevron-left"></i></button>
+                    <button
+                        class="w-10 h-10 border border-zinc-700 rounded-full flex items-center justify-center hover:bg-f1red hover:border-f1red transition"><i
+                            class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <div class="bg-zinc-900 border border-zinc-800 p-6 rounded-xl hover:border-f1red transition group">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="text-xl font-bold">Monza</h3>
+                                                <img src="https://media.formula1.com/image/upload/c_lfill,w_3392/q_auto/v1740000000/content/dam/fom-website/2018-redesign-assets/Circuit%20maps%2016x9/Italy_Circuit.webp" class="w-16 opacity-70 group-hover:opacity-100 transition" alt="Monza Circuit Map">
+                    </div>
+                    <div class="space-y-3 text-sm text-gray-400">
+                        <div class="flex justify-between"><span>Country</span> <span class="text-white">Italy
+                                🇮🇹</span></div>
+                        <div class="flex justify-between"><span>Length</span> <span class="text-white">5.793 km</span>
+                        </div>
+                        <div class="flex justify-between"><span>Corners</span> <span class="text-white">11</span></div>
+                        <div class="flex justify-between"><span>Type</span> <span class="text-f1red font-bold">High
+                                Speed</span></div>
+                    </div>
+                </div>
+
+                
+                <div class="bg-zinc-900 border border-zinc-800 p-6 rounded-xl hover:border-f1red transition group">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="text-xl font-bold">Silverstone</h3>
+                                                <img src="https://media.formula1.com/image/upload/c_lfill,w_3392/q_auto/v1740000000/content/dam/fom-website/2018-redesign-assets/Circuit%20maps%2016x9/Great_Britain_Circuit.webp" class="w-16 opacity-70 group-hover:opacity-100 transition" alt="Silverstone Circuit Map">
+                    </div>
+                    <div class="space-y-3 text-sm text-gray-400">
+                        <div class="flex justify-between"><span>Country</span> <span class="text-white">UK 🇬🇧</span>
+                        </div>
+                        <div class="flex justify-between"><span>Length</span> <span class="text-white">5.891 km</span>
+                        </div>
+                        <div class="flex justify-between"><span>Corners</span> <span class="text-white">18</span></div>
+                        <div class="flex justify-between"><span>Type</span> <span
+                                class="text-f1red font-bold">Technical</span></div>
+                    </div>
+                </div>
+
+                
+                <div class="bg-zinc-900 border border-zinc-800 p-6 rounded-xl hover:border-f1red transition group">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="text-xl font-bold">Spa</h3>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Spa-Francorchamps_of_Belgium.svg/640px-Spa-Francorchamps_of_Belgium.svg.png"
+                            class="w-16 opacity-50 group-hover:opacity-100 transition invert" alt="Spa Map">
+                    </div>
+                    <div class="space-y-3 text-sm text-gray-400">
+                        <div class="flex justify-between"><span>Country</span> <span class="text-white">Belgium
+                                🇧🇪</span></div>
+                        <div class="flex justify-between"><span>Length</span> <span class="text-white">7.004 km</span>
+                        </div>
+                        <div class="flex justify-between"><span>Corners</span> <span class="text-white">19</span></div>
+                        <div class="flex justify-between"><span>Type</span> <span
+                                class="text-f1red font-bold">Classic</span></div>
+                    </div>
+                </div>
+
+                
+                <div class="bg-zinc-900 border border-zinc-800 p-6 rounded-xl hover:border-f1red transition group">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="text-xl font-bold">Suzuka</h3>
+                                                <img src="https://media.formula1.com/image/upload/c_lfill,w_3392/q_auto/v1740000000/content/dam/fom-website/2018-redesign-assets/Circuit%20maps%2016x9/Japan_Circuit.webp" class="w-16 opacity-70 group-hover:opacity-100 transition" alt="Suzuka Circuit Map">
+
+                    </div>
+                    <div class="space-y-3 text-sm text-gray-400">
+                        <div class="flex justify-between"><span>Country</span> <span class="text-white">Japan
+                                🇯🇵</span></div>
+                        <div class="flex justify-between"><span>Length</span> <span class="text-white">5.807 km</span>
+                        </div>
+                        <div class="flex justify-between"><span>Corners</span> <span class="text-white">18</span></div>
+                        <div class="flex justify-between"><span>Type</span> <span class="text-f1red font-bold">Figure
+                                8</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="schedule" class="py-20 bg-f1dark">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-2 h-10 bg-f1red skew-box"></div>
+                    <h2 class="text-4xl font-black uppercase italic">Race Schedule</h2>
+                </div>
+                <button
+                    class="bg-white text-black px-6 py-2 rounded font-bold hover:bg-gray-200 transition flex items-center gap-2">
+                    Download Calendar <i class="fa-solid fa-download"></i>
+                </button>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-black text-gray-400 border-b border-zinc-700 uppercase text-sm tracking-wider">
+                            <th class="p-4 rounded-tl-lg">Round</th>
+                            <th class="p-4">Grand Prix</th>
+                            <th class="p-4">Circuit</th>
+                            <th class="p-4">Date</th>
+                            <th class="p-4 rounded-tr-lg">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-white">
+                        <tr class="border-b border-zinc-800 hover:bg-zinc-900 transition">
+                            <td class="p-4 font-bold text-f1red italic">01</td>
+                            <td class="p-4 flex items-center gap-2">
+                                <i class="fa-solid fa-flag text-gray-500"></i> Bahrain
+                            </td>
+                            <td class="p-4 text-gray-400">Bahrain International Circuit</td>
+                            <td class="p-4">Mar 02</td>
+                            <td class="p-4"><span
+                                    class="bg-green-900 text-green-300 px-3 py-1 rounded-full text-xs font-bold uppercase">Completed</span>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-zinc-800 hover:bg-zinc-900 transition">
+                            <td class="p-4 font-bold text-f1red italic">02</td>
+                            <td class="p-4 flex items-center gap-2">
+                                <i class="fa-solid fa-flag text-gray-500"></i> Saudi Arabia
+                            </td>
+                            <td class="p-4 text-gray-400">Jeddah Corniche Circuit</td>
+                            <td class="p-4">Mar 09</td>
+                            <td class="p-4"><span
+                                    class="bg-green-900 text-green-300 px-3 py-1 rounded-full text-xs font-bold uppercase">Completed</span>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-zinc-800 hover:bg-zinc-900 transition">
+                            <td class="p-4 font-bold text-f1red italic">08</td>
+                            <td class="p-4 flex items-center gap-2">
+                                <i class="fa-solid fa-flag text-gray-500"></i> Monaco
+                            </td>
+                            <td class="p-4 text-gray-400">Circuit de Monaco</td>
+                            <td class="p-4">May 26</td>
+                            <td class="p-4"><span
+                                    class="bg-yellow-900 text-yellow-300 px-3 py-1 rounded-full text-xs font-bold uppercase">Upcoming</span>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-zinc-800 hover:bg-zinc-900 transition">
+                            <td class="p-4 font-bold text-f1red italic">24</td>
+                            <td class="p-4 flex items-center gap-2">
+                                <i class="fa-solid fa-flag text-gray-500"></i> Abu Dhabi
+                            </td>
+                            <td class="p-4 text-gray-400">Yas Marina Circuit</td>
+                            <td class="p-4">Dec 08</td>
+                            <td class="p-4"><span
+                                    class="bg-gray-800 text-gray-400 px-3 py-1 rounded-full text-xs font-bold uppercase">Season
+                                    Finale</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="py-20 bg-zinc-900">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-black uppercase italic mb-2">F1 Explained</h2>
+                <p class="text-gray-400">Quick answers to common questions for new fans.</p>
+            </div>
+
+            <div class="space-y-4">
+                <details class="bg-black border border-zinc-800 rounded-lg group">
+                    <summary
+                        class="flex justify-between items-center p-6 cursor-pointer font-bold text-lg hover:text-f1red transition">
+                        What is DRS?
+                        <span class="group-open:rotate-180 transition transform"><i
+                                class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="p-6 pt-0 text-gray-400 leading-relaxed border-t border-zinc-900">
+                        DRS stands for <strong>Drag Reduction System</strong>. It is a flap on the rear wing that opens
+                        to reduce wind resistance (drag), giving the car a speed boost (approx 10-12 km/h) to aid
+                        overtaking. It can only be used in specific zones when within one second of the car ahead.
+                    </div>
+                </details>
+
+                <details class="bg-black border border-zinc-800 rounded-lg group">
+                    <summary
+                        class="flex justify-between items-center p-6 cursor-pointer font-bold text-lg hover:text-f1red transition">
+                        How does Qualifying work?
+                        <span class="group-open:rotate-180 transition transform"><i
+                                class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="p-6 pt-0 text-gray-400 leading-relaxed border-t border-zinc-900">
+                        Qualifying is split into three sessions:
+                        <ul class="list-disc list-inside mt-2 ml-4">
+                            <li><strong>Q1 (18 mins):</strong> All 20 drivers. Bottom 5 eliminated.</li>
+                            <li><strong>Q2 (15 mins):</strong> Remaining 15 drivers. Bottom 5 eliminated.</li>
+                            <li><strong>Q3 (12 mins):</strong> Top 10 shootout for Pole Position.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="bg-black border border-zinc-800 rounded-lg group">
+                    <summary
+                        class="flex justify-between items-center p-6 cursor-pointer font-bold text-lg hover:text-f1red transition">
+                        What do the tire colors mean?
+                        <span class="group-open:rotate-180 transition transform"><i
+                                class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="p-6 pt-0 text-gray-400 leading-relaxed border-t border-zinc-900">
+                        <ul class="space-y-2 mt-2">
+                            <li class="flex items-center gap-2"><span
+                                    class="w-3 h-3 rounded-full bg-red-500 inline-block"></span> <strong>Soft
+                                    (Red):</strong> Fastest but wears out quickly.</li>
+                            <li class="flex items-center gap-2"><span
+                                    class="w-3 h-3 rounded-full bg-yellow-400 inline-block"></span> <strong>Medium
+                                    (Yellow):</strong> Balanced speed and durability.</li>
+                            <li class="flex items-center gap-2"><span
+                                    class="w-3 h-3 rounded-full bg-white inline-block"></span> <strong>Hard
+                                    (White):</strong> Slowest but lasts the longest.</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="bg-f1red py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-black mb-4 uppercase italic">Don't Miss a Moment!</h2>
+            <p class="mb-8 text-white/90">Subscribe to our newsletter for the latest Formula 1 news and updates.</p>
+            <form class="max-w-md mx-auto flex gap-2"
+                onsubmit="event.preventDefault(); alert('Subscribed successfully! Thank you.');">
+                <input type="email" placeholder="Your email address..."
+                    class="flex-1 px-4 py-3 rounded text-black outline-none focus:ring-2 focus:ring-black">
+                <button type="submit"
+                    class="bg-black text-white px-6 py-3 rounded font-bold hover:bg-gray-900 transition uppercase">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-black py-12 border-t border-zinc-800 text-left">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="fa-solid fa-flag-checkered text-f1red text-2xl"></i>
+                        <span class="text-xl font-black">F1 <span class="text-f1red">WORLD</span></span>
+                    </div>
+                    <p class="text-gray-500 text-sm">
+                        Ahmed Emad
+                    </p>
+                </div>
+
+                
+                <div>
+                    <h4 class="font-bold uppercase text-sm mb-4 text-white">Championship</h4>
+                    <ul class="text-gray-400 text-sm space-y-2">
+                        <li><a href="#" class="hover:text-f1red transition">Drivers</a></li>
+                        <li><a href="#" class="hover:text-f1red transition">Teams</a></li>
+                        <li><a href="#" class="hover:text-f1red transition">Standings</a></li>
+                        <li><a href="#" class="hover:text-f1red transition">Awards</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold uppercase text-sm mb-4 text-white">Gaming</h4>
+                    <ul class="text-gray-400 text-sm space-y-2">
+                        <li><a href="#" class="hover:text-f1red transition">Esports</a></li>
+                        <li><a href="#" class="hover:text-f1red transition">Fantasy F1</a></li>
+                        <li><a href="#" class="hover:text-f1red transition">F1 Manager</a></li>
+                    </ul>
+                </div>
+
+                
+                <div>
+                    <h4 class="font-bold uppercase text-sm mb-4 text-white">Follow Me</h4>
+                    <div class="flex gap-4 text-gray-400 text-xl">
+                        <a href="#" class="hover:text-f1red transition transform hover:scale-110"><i
+                                class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="hover:text-f1red transition transform hover:scale-110"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="hover:text-f1red transition transform hover:scale-110"><i
+                                class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="hover:text-f1red transition transform hover:scale-110"><i
+                                class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="border-t border-zinc-900 mt-10 pt-6 text-center text-gray-600 text-xs">
+                <p>&copy; 2025 F1 World Fan Site. Designed for IS - Project.</p>
+                <div class="mt-4 pt-4 border-t border-zinc-900/50">
+                    <p class="font-bold text-gray-500 mb-2 uppercase tracking-widest text-[10px]">Site Credits - The Dev</p>
+                    <ul class="flex flex-wrap justify-center gap-4 text-gray-400 font-mono text-xs">
+                        <li class="hover:text-f1red transition cursor-crosshair">Ahmed Emad</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,22 @@
+.skew-box {
+    transform: skew(-15deg);
+}
+
+.unskew-text {
+    transform: skew(15deg);
+}
+
+.card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(225, 6, 0, 0.3);
+}
+
+.bg-pattern {
+    background-image: repeating-linear-gradient(45deg, #2a2a2a 0, #2a2a2a 1px, transparent 0, transparent 50%);
+    background-size: 10px 10px;
+    opacity: 0.1;
+}
+
+html {
+    scroll-behavior: smooth;
+}
