@@ -1,5 +1,8 @@
 # F1 World Fan Site 🏎️
 
+## Live Demo
+🔗 https://ahmed-emad-ai.github.io/f1-academic-project/
+
 ## Project Overview
 F1 World Fan Site is a front-end academic web project created as part of the *Information Systems (IS)* course at university.  
 The project was developed individually and aims to provide Formula 1 fans with a simple, organized, and informative platform to explore different aspects of the sport.
